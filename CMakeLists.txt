@@ -1,56 +1,28 @@
-cmake_minimum_required(VERSION 3.0.2)
+cmake_minimum_required(VERSION 3.8)
 project(ired_msgs)
 
-find_package(catkin REQUIRED COMPONENTS
-  std_msgs
-  message_generation
+if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+find_package(ament_cmake REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/IMUData.msg"
+  "msg/MotorControl.msg"
+  "msg/MotorData.msg"
+  "msg/MotorSpeed.msg"
+  "srv/PIDTuning.srv"
+  DEPENDENCIES std_msgs
 )
 
-################################################
-## Declare ROS messages, services and actions ##
-################################################
+if(BUILD_TESTING)
+  find_package(ament_lint_auto REQUIRED)
+  set(ament_cmake_copyright_FOUND TRUE)
+  set(ament_cmake_cpplint_FOUND TRUE)
+  ament_lint_auto_find_test_dependencies()
+endif()
 
-## Generate messages in the 'msg' folder
-add_message_files(
-  FILES
-  IMUData.msg
-  MotorControl.msg
-  MotorData.msg
-  MotorSpeed.msg
-)
-
-## Generate services in the 'srv' folder
-add_service_files(
-  FILES
-  PIDTuning.srv
-)
-
-## Generate added messages and services with any dependencies listed here
-generate_messages(
-  DEPENDENCIES
-  std_msgs
-)
-
-################################################
-## Declare ROS dynamic reconfigure parameters ##
-################################################
-
-###################################
-## catkin specific configuration ##
-###################################
-
-catkin_package(
- CATKIN_DEPENDS std_msgs message_runtime
-)
-
-###########
-## Build ##
-###########
-
-#############
-## Install ##
-#############
-
-#############
-## Testing ##
-#############
+ament_package()
